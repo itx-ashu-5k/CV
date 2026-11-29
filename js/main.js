@@ -2,42 +2,46 @@
 (function initPreloader() {
     document.body.classList.add('loading');
     const preloader = document.getElementById('preloader');
-    if (!preloader) return;
+    if (!preloader) {
+        document.body.classList.remove('loading');
+        return;
+    }
 
+    let hidden = false;
     function hidePreloader() {
-        // Small extra delay so the animation feels intentional
+        if (hidden) return;
+        hidden = true;
         setTimeout(() => {
             preloader.classList.add('hidden');
             document.body.classList.remove('loading');
-            // Remove from DOM after transition ends
             preloader.addEventListener('transitionend', () => preloader.remove(), { once: true });
-        }, 400);
+        }, 250);
     }
 
-    if (document.readyState === 'complete') {
+    if (document.readyState !== 'loading') {
         hidePreloader();
     } else {
-        window.addEventListener('load', hidePreloader);
-        // Fallback: hide after 4s no matter what
-        setTimeout(hidePreloader, 4000);
+        document.addEventListener('DOMContentLoaded', hidePreloader, { once: true });
+        setTimeout(hidePreloader, 2000);
     }
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
+    const root = document.documentElement;
+
     // ---- Theme Toggle ----
     const themeBtn = document.getElementById('theme-toggle');
-    const body = document.body;
-
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-        body.classList.add('light-mode');
+    if (localStorage.getItem('theme') === 'light') {
+        root.classList.add('light-mode');
     }
 
-    themeBtn.addEventListener('click', () => {
-        body.classList.toggle('light-mode');
-        const isLight = body.classList.contains('light-mode');
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
-    });
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            root.classList.toggle('light-mode');
+            const isLight = root.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
+    }
 
     // ---- Mobile Menu ----
     const hamburger = document.querySelector('.hamburger');
@@ -45,54 +49,112 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelectorAll('.nav-link');
 
     function closeMenu() {
+        if (!hamburger || !navMenu) return;
         hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
         navMenu.classList.remove('active');
         document.body.style.overflow = '';
     }
 
-    hamburger.addEventListener('click', () => {
-        const isActive = hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        // Prevent background scroll when menu is open
-        document.body.style.overflow = isActive ? 'hidden' : '';
-    });
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', () => {
+            const isActive = hamburger.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', String(isActive));
+            navMenu.classList.toggle('active', isActive);
+            document.body.style.overflow = isActive ? 'hidden' : '';
+        });
 
-    navLinks.forEach(link => {
-        link.addEventListener('click', closeMenu);
-    });
+        navLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
 
-    // Close menu on outside click
-    navMenu.addEventListener('click', (e) => {
-        if (e.target === navMenu) closeMenu();
-    });
+        navMenu.addEventListener('click', (e) => {
+            if (e.target === navMenu) closeMenu();
+        });
+    }
 
     // ---- Smooth Scroll with Fixed Header Offset ----
-    const headerHeight = document.querySelector('.header')?.offsetHeight || 70;
+    const header = document.querySelector('.header');
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
+            if (!targetId || targetId === '#') {
+                e.preventDefault();
+                return;
+            }
 
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
                 e.preventDefault();
-                const top = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+                const currentHeaderHeight = header ? header.offsetHeight : 70;
+                const top = targetElement.getBoundingClientRect().top + window.pageYOffset - currentHeaderHeight - 10;
                 window.scrollTo({ top, behavior: 'smooth' });
             }
         });
     });
 
-    // ---- Contact Form (EmailJS) ----
+    // ---- Toast Notification ----
+    function showToast(message, isError = false) {
+        const existing = document.querySelector('.toast-notification');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.className = isError ? 'toast-notification error' : 'toast-notification';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add('fade-out');
+            setTimeout(() => toast.remove(), 400);
+        }, 3500);
+    }
+
+    // ---- Contact Form (Validation + EmailJS) ----
     const form = document.getElementById('contact-form');
     if (form) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
         form.addEventListener('submit', (e) => {
             e.preventDefault();
 
+            const nameField = form.querySelector('#user_name');
+            const emailField = form.querySelector('#user_email');
+            const messageField = form.querySelector('#message');
+
+            const nameVal = nameField?.value.trim() || '';
+            const emailVal = emailField?.value.trim() || '';
+            const messageVal = messageField?.value.trim() || '';
+
+            if (nameVal.length < 2) {
+                showToast('Please enter your name (at least 2 characters).', true);
+                nameField?.focus();
+                return;
+            }
+            if (!emailRegex.test(emailVal)) {
+                showToast('Please enter a valid email address.', true);
+                emailField?.focus();
+                return;
+            }
+            if (messageVal.length < 5) {
+                showToast('Please enter a short message (at least 5 characters).', true);
+                messageField?.focus();
+                return;
+            }
+
+            if (typeof emailjs === 'undefined') {
+                showToast('Contact service unavailable. Please email or WhatsApp directly.', true);
+                return;
+            }
+
             const btn = form.querySelector('button[type="submit"]');
-            const originalText = btn.innerText;
-            btn.innerText = 'Sending...';
-            btn.disabled = true;
+            const submitTextEl = btn?.querySelector('.submit-text');
+            const originalLabel = submitTextEl ? submitTextEl.textContent : 'Send Message';
+
+            if (submitTextEl) submitTextEl.textContent = 'Sending...';
+            if (btn) btn.disabled = true;
 
             emailjs.sendForm('service_irwc2yh', 'template_3ukozeb', form)
                 .then(() => {
@@ -103,83 +165,41 @@ document.addEventListener('DOMContentLoaded', () => {
                     console.error('EmailJS Error:', error);
                 })
                 .finally(() => {
-                    btn.innerText = originalText;
-                    btn.disabled = false;
+                    if (submitTextEl) submitTextEl.textContent = originalLabel;
+                    if (btn) btn.disabled = false;
                 });
         });
     }
 
-    // Simple toast notification (replaces alert())
-    function showToast(message, isError = false) {
-        const existing = document.querySelector('.toast-notification');
-        if (existing) existing.remove();
-
-        const toast = document.createElement('div');
-        toast.className = 'toast-notification';
-        toast.textContent = message;
-        toast.style.cssText = `
-            position: fixed;
-            bottom: 90px;
-            right: 24px;
-            background: ${isError ? '#333' : '#fff'};
-            color: ${isError ? '#fff' : '#000'};
-            border: 1px solid ${isError ? '#555' : '#fff'};
-            padding: 0.9rem 1.5rem;
-            font-family: inherit;
-            font-size: 0.9rem;
-            z-index: 9999;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.5);
-            animation: fadeInUp 0.3s ease;
-            max-width: 300px;
-        `;
-        document.body.appendChild(toast);
-
-        // Add fade in animation
-        if (!document.querySelector('#toast-style')) {
-            const style = document.createElement('style');
-            style.id = 'toast-style';
-            style.textContent = `
-                @keyframes fadeInUp {
-                    from { opacity: 0; transform: translateY(20px); }
-                    to   { opacity: 1; transform: translateY(0); }
+    // ---- Scroll Animations (IntersectionObserver) ----
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
                 }
-            `;
-            document.head.appendChild(style);
-        }
+            });
+        }, { threshold: 0.08 });
 
-        setTimeout(() => {
-            toast.style.transition = 'opacity 0.4s';
-            toast.style.opacity = '0';
-            setTimeout(() => toast.remove(), 400);
-        }, 3500);
+        revealEls.forEach(el => revealObserver.observe(el));
+    } else {
+        revealEls.forEach(el => el.classList.add('active'));
     }
 
-    // ---- Scroll Animations (IntersectionObserver) ----
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-            }
-        });
-    }, { threshold: 0.08 });
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    // ---- Skill Progress Bars (animate when in view) ----
+    // ---- Skill Progress Bars ----
     const progressFills = document.querySelectorAll('.progress-fill');
-
     if (progressFills.length > 0) {
         const skillObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const fill = entry.target;
                     const targetWidth = fill.getAttribute('data-width') || '0';
-                    // Stagger based on position in its parent
                     const siblings = Array.from(fill.closest('.skill-bars')?.querySelectorAll('.progress-fill') || [fill]);
                     const delay = siblings.indexOf(fill) * 150;
                     setTimeout(() => {
                         fill.style.width = targetWidth + '%';
-                        // Add animated class to show dot marker
                         setTimeout(() => fill.classList.add('animated'), 300);
                     }, delay);
                     skillObserver.unobserve(fill);
@@ -192,9 +212,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ---- 3D Tilt Card Effect ----
     const tiltCards = document.querySelectorAll('.tilt-card');
-    const MAX_TILT = 12; // degrees
+    const MAX_TILT = 12;
 
-    // Only enable on devices with fine pointer (mouse, not touch)
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         tiltCards.forEach(card => {
             const glare = card.querySelector('.tilt-glare');
@@ -203,17 +222,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const rect = card.getBoundingClientRect();
                 const cx = rect.left + rect.width / 2;
                 const cy = rect.top + rect.height / 2;
-                const dx = (e.clientX - cx) / (rect.width / 2); // -1 to 1
-                const dy = (e.clientY - cy) / (rect.height / 2); // -1 to 1
+                const dx = (e.clientX - cx) / (rect.width / 2);
+                const dy = (e.clientY - cy) / (rect.height / 2);
 
-                const rotX = (-dy * MAX_TILT).toFixed(2); // tilt up/down
-                const rotY = (dx * MAX_TILT).toFixed(2); // tilt left/right
+                const rotX = (-dy * MAX_TILT).toFixed(2);
+                const rotY = (dx * MAX_TILT).toFixed(2);
 
                 card.classList.remove('reset');
                 card.style.transform =
                     `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.03,1.03,1.03)`;
 
-                // Move glare to cursor position
                 if (glare) {
                     const glareX = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
                     const glareY = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
@@ -233,28 +251,36 @@ document.addEventListener('DOMContentLoaded', () => {
                             rgba(255,255,255,0.12) 0%,
                             rgba(255,255,255,0) 60%)`;
                 }
-                // Remove reset class after transition ends
                 setTimeout(() => card.classList.remove('reset'), 500);
             });
         });
     }
 
+    // ---- Modals (Case Studies & Articles) ----
     const modalBtns = document.querySelectorAll('.read-more-btn');
     const closeBtns = document.querySelectorAll('.close-modal');
+    let activeModal = null;
+    let lastFocusedEl = null;
 
     function openModal(modalId) {
         const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.style.display = 'block';
-            document.body.style.overflow = 'hidden';
-            // Trap focus inside modal
-            modal.querySelector('.close-modal')?.focus();
-        }
+        if (!modal) return;
+        lastFocusedEl = document.activeElement;
+        activeModal = modal;
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        modal.querySelector('.close-modal')?.focus();
     }
 
     function closeModal(modal) {
+        if (!modal) return;
         modal.style.display = 'none';
         document.body.style.overflow = '';
+        activeModal = null;
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+            lastFocusedEl.focus();
+            lastFocusedEl = null;
+        }
     }
 
     modalBtns.forEach(btn => {
@@ -270,78 +296,84 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Close modal on backdrop click
     window.addEventListener('click', (e) => {
-        if (e.target.classList.contains('modal')) {
+        if (e.target.classList?.contains('modal')) {
             closeModal(e.target);
         }
     });
 
-    // Close modal on Escape key
     window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            document.querySelectorAll('.modal').forEach(m => {
-                if (m.style.display === 'block') closeModal(m);
-            });
+            if (activeModal) {
+                closeModal(activeModal);
+            } else if (navMenu?.classList.contains('active')) {
+                closeMenu();
+                hamburger?.focus();
+            }
+            return;
+        }
+
+        if (e.key === 'Tab' && activeModal) {
+            const focusable = activeModal.querySelectorAll(
+                'button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])'
+            );
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
         }
     });
 
-    // ---- Scroll Progress Bar ----
+    // ---- Scroll Progress, Header Shadow & Active Nav ----
     const progressBar = document.querySelector('.scroll-progress');
-    if (progressBar) {
-        function updateProgress() {
-            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const sections = document.querySelectorAll('section[id]');
+
+    function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+
+        if (progressBar) {
             const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
             progressBar.style.width = scrollHeight > 0 ? (scrollTop / scrollHeight * 100) + '%' : '0%';
         }
-        window.addEventListener('scroll', updateProgress, { passive: true });
-    }
 
-    // ---- Header scroll shadow ----
-    const header = document.querySelector('.header');
-    if (header) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.style.boxShadow = '0 2px 20px rgba(255,255,255,0.05)';
-            } else {
-                header.style.boxShadow = 'none';
-            }
-        }, { passive: true });
-    }
+        if (header) {
+            header.classList.toggle('scrolled', scrollTop > 50);
+        }
 
-    // ---- Active nav link on scroll ----
-    const sections = document.querySelectorAll('section[id]');
-    function updateActiveNav() {
-        const scrollY = window.scrollY + headerHeight + 20;
+        const currentHeaderHeight = header ? header.offsetHeight : 70;
+        const scrollPos = scrollTop + currentHeaderHeight + 20;
         sections.forEach(section => {
             const top = section.offsetTop;
             const height = section.offsetHeight;
             const id = section.getAttribute('id');
             const link = document.querySelector(`.nav-link[href="#${id}"]`);
             if (link) {
-                if (scrollY >= top && scrollY < top + height) {
-                    link.style.opacity = '1';
-                    link.style.fontWeight = '700';
-                } else {
-                    link.style.opacity = '';
-                    link.style.fontWeight = '';
-                }
+                link.classList.toggle('active', scrollPos >= top && scrollPos < top + height);
             }
         });
     }
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
     // ---- Typing Text Animation ----
     const typingText = document.querySelector('.typing-text');
     const cursor = document.querySelector('.cursor');
 
     if (typingText && cursor) {
-        const textArray = ["App Developer", "Flutter Expert", "Web Designer", "UI/UX Enthusiast"];
+        const textArray = ['Flutter Developer', 'App Developer', 'Web Designer', 'UI/UX Enthusiast'];
         const typingDelay = 100;
         const erasingDelay = 50;
         const newTextDelay = 2000;
         let textArrayIndex = 0;
-        let charIndex = 0;
+        let charIndex = textArray[0].length;
+        typingText.textContent = textArray[0];
 
         function type() {
             if (charIndex < textArray[textArrayIndex].length) {
@@ -364,10 +396,10 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 cursor.classList.remove('typing');
                 textArrayIndex = (textArrayIndex + 1) % textArray.length;
-                setTimeout(type, typingDelay + 1100);
+                setTimeout(type, typingDelay + 500);
             }
         }
 
-        if (textArray.length) setTimeout(type, newTextDelay + 250);
+        setTimeout(erase, newTextDelay);
     }
 });
