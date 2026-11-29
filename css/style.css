@@ -819,6 +819,11 @@ body.light-mode .avail-dot {
     transition: var(--transition);
 }
 
+.contact-card-icon svg,
+.whatsapp-float svg {
+    display: block;
+}
+
 .contact-card:hover .contact-card-icon {
     background: var(--primary-color);
     color: var(--bg-color);
