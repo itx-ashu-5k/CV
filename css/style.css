@@ -24,8 +24,8 @@
     --container-width: 1200px;
     --header-bg: rgba(0, 0, 0, 0.9);
     --header-shadow: 0 4px 20px rgba(255, 255, 255, 0.06);
-    --profile-border: rgba(255, 255, 255, 0.35);
-    --profile-border-hover: rgba(255, 255, 255, 0.65);
+    --profile-border: #ffffff;
+    --profile-border-hover: #ffffff;
 }
 
 /* Noise Overlay */
@@ -56,8 +56,8 @@ body.light-mode {
     --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
     --header-bg: rgba(255, 255, 255, 0.95);
     --header-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    --profile-border: rgba(0, 0, 0, 0.28);
-    --profile-border-hover: rgba(0, 0, 0, 0.55);
+    --profile-border: #000000;
+    --profile-border-hover: #000000;
 }
 
 /* --- Reset & Base --- */
@@ -1120,31 +1120,10 @@ body.light-mode .avail-dot {
     transition: width 0.1s;
 }
 
-/* --- Typing Animation --- */
-.typing-text {
+/* --- Hero Role Text --- */
+.hero-role {
     color: var(--primary-color);
     font-family: 'Fira Code', monospace;
-}
-
-.cursor {
-    display: inline-block;
-    width: 3px;
-    background-color: var(--primary-color);
-    animation: blink 1s infinite;
-    margin-left: 5px;
-    color: var(--primary-color);
-}
-
-@keyframes blink {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
 }
 
 /* --- WhatsApp Float --- */

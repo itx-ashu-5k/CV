@@ -361,45 +361,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    // ---- Typing Text Animation ----
-    const typingText = document.querySelector('.typing-text');
-    const cursor = document.querySelector('.cursor');
-
-    if (typingText && cursor) {
-        const textArray = ['Flutter Developer', 'App Developer', 'Web Designer', 'UI/UX Enthusiast'];
-        const typingDelay = 100;
-        const erasingDelay = 50;
-        const newTextDelay = 2000;
-        let textArrayIndex = 0;
-        let charIndex = textArray[0].length;
-        typingText.textContent = textArray[0];
-
-        function type() {
-            if (charIndex < textArray[textArrayIndex].length) {
-                cursor.classList.add('typing');
-                typingText.textContent += textArray[textArrayIndex].charAt(charIndex);
-                charIndex++;
-                setTimeout(type, typingDelay);
-            } else {
-                cursor.classList.remove('typing');
-                setTimeout(erase, newTextDelay);
-            }
-        }
-
-        function erase() {
-            if (charIndex > 0) {
-                cursor.classList.add('typing');
-                typingText.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
-                charIndex--;
-                setTimeout(erase, erasingDelay);
-            } else {
-                cursor.classList.remove('typing');
-                textArrayIndex = (textArrayIndex + 1) % textArray.length;
-                setTimeout(type, typingDelay + 500);
-            }
-        }
-
-        setTimeout(erase, newTextDelay);
-    }
 });
