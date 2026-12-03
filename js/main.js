@@ -15,6 +15,7 @@
             preloader.classList.add('hidden');
             document.body.classList.remove('loading');
             preloader.addEventListener('transitionend', () => preloader.remove(), { once: true });
+            setTimeout(() => preloader.remove(), 700);
         }, 250);
     }
 
@@ -145,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (typeof emailjs === 'undefined') {
-                showToast('Contact service unavailable. Please email or WhatsApp directly.', true);
+                showToast('Contact service unavailable. Please email or message on Telegram directly.', true);
                 return;
             }
 

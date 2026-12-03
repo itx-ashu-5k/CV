@@ -579,74 +579,6 @@ body.light-mode .icon-moon {
     color: var(--bg-color);
 }
 
-/* --- Resume / Timeline --- */
-.timeline {
-    position: relative;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.timeline::after {
-    content: '';
-    position: absolute;
-    width: 1px;
-    background: var(--border-color);
-    top: 0;
-    bottom: 0;
-    left: 50%;
-}
-
-.timeline-item {
-    padding: 10px 40px;
-    position: relative;
-    width: 50%;
-    box-sizing: border-box;
-}
-
-.timeline-item:nth-child(odd) {
-    left: 0;
-    text-align: right;
-}
-
-.timeline-item:nth-child(even) {
-    left: 50%;
-}
-
-.timeline-dot {
-    width: 12px;
-    height: 12px;
-    background: var(--bg-color);
-    border: 2px solid var(--primary-color);
-    position: absolute;
-    top: 22px;
-    right: -6px;
-    z-index: 1;
-}
-
-.timeline-item:nth-child(even) .timeline-dot {
-    left: -6px;
-    right: auto;
-}
-
-.timeline-content {
-    padding: 1.5rem;
-    border: 1px solid var(--border-color);
-    transition: var(--transition);
-}
-
-.timeline-content:hover {
-    border-color: var(--primary-color);
-}
-
-.timeline-date {
-    color: var(--text-muted);
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    display: block;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-}
-
 /* --- Blog Section --- */
 .blog-grid {
     display: grid;
@@ -819,8 +751,7 @@ body.light-mode .avail-dot {
     transition: var(--transition);
 }
 
-.contact-card-icon svg,
-.whatsapp-float svg {
+.contact-card-icon svg {
     display: block;
 }
 
@@ -1064,7 +995,7 @@ body.light-mode .avail-dot {
 /* --- Toast Notification --- */
 .toast-notification {
     position: fixed;
-    bottom: 90px;
+    bottom: 24px;
     right: 24px;
     background: var(--primary-color);
     color: var(--bg-color);
@@ -1130,32 +1061,6 @@ body.light-mode .avail-dot {
     color: var(--primary-color);
     font-family: 'Fira Code', monospace;
 }
-
-/* --- WhatsApp Float --- */
-.whatsapp-float {
-    position: fixed;
-    width: 56px;
-    height: 56px;
-    bottom: 24px;
-    right: 24px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    z-index: 999;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-    transition: var(--transition);
-    -webkit-tap-highlight-color: transparent;
-}
-
-.whatsapp-float:hover {
-    transform: scale(1.1) translateY(-3px);
-    border-color: var(--primary-color);
-}
-
 
 /* ============================================
    3D TILT CARD EFFECT
@@ -1527,32 +1432,6 @@ body.loading {
         gap: 2.5rem;
     }
 
-    /* Timeline */
-    .timeline::after {
-        left: 20px;
-    }
-
-    .timeline-item {
-        width: 100%;
-        padding-left: 55px;
-        padding-right: 15px;
-    }
-
-    .timeline-item:nth-child(odd) {
-        left: 0;
-        text-align: left;
-    }
-
-    .timeline-item:nth-child(even) {
-        left: 0;
-    }
-
-    .timeline-item:nth-child(odd) .timeline-dot,
-    .timeline-item:nth-child(even) .timeline-dot {
-        left: 14px;
-        right: auto;
-    }
-
     /* Modal */
     .modal-content {
         margin: 3% auto;
@@ -1632,15 +1511,6 @@ body.loading {
         font-size: 0.75rem;
     }
 
-    /* WhatsApp float */
-    .whatsapp-float {
-        width: 50px;
-        height: 50px;
-        bottom: 16px;
-        right: 16px;
-        font-size: 1.3rem;
-    }
-
     /* Modal */
     .modal-content {
         margin: 2% auto;
@@ -1650,25 +1520,6 @@ body.loading {
     /* Section title */
     .section-title {
         letter-spacing: 1px;
-    }
-
-    /* Timeline */
-    .timeline::after {
-        left: 16px;
-    }
-
-    .timeline-item {
-        padding-left: 45px;
-        padding-right: 10px;
-    }
-
-    .timeline-item:nth-child(odd) .timeline-dot,
-    .timeline-item:nth-child(even) .timeline-dot {
-        left: 10px;
-    }
-
-    .timeline-content {
-        padding: 1rem;
     }
 }
 
@@ -1759,7 +1610,6 @@ body.loading {
 
     .header,
     .scroll-progress,
-    .whatsapp-float,
     .hero-btns,
     .project-links,
     .contact-form {
