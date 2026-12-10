@@ -2,7 +2,7 @@
 
 A clean, responsive monochrome portfolio and CV website for **Ashish Sharma**, an App Developer based in Kolkata specializing in Flutter, Dart, Firebase, and modern web development.
 
-**Live Website:** https://itx-ashu-5k.github.io/CV/
+**Live Website:** https://devloperashish.cv/
 
 ## Features
 - **Monochrome UI**: Strict Black & White theme with Dark/Light mode toggle persisted in `localStorage`.
