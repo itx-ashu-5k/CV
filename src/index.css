@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #09090b;
+  --bg-elevated: #111114;
+  --bg-card: rgba(20, 20, 24, 0.78);
+  --bg-card-hover: rgba(28, 28, 34, 0.94);
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --accent-glow: rgba(245, 158, 11, 0.25);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-hover: rgba(245, 158, 11, 0.42);
+  --glass-bg: rgba(12, 12, 16, 0.74);
+  --spotlight: rgba(245, 158, 11, 0.13);
+  --profile-border: #ffffff;
+  --btn-primary-bg: #fafafa;
+  --btn-primary-text: #09090b;
+}
+
+html.light-mode {
+  --bg: #faf8f5;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-hover: #ffffff;
+  --text: #18181b;
+  --text-muted: #52525b;
+  --accent: #d97706;
+  --accent-soft: rgba(217, 119, 6, 0.11);
+  --accent-glow: rgba(217, 119, 6, 0.2);
+  --border: rgba(24, 24, 27, 0.1);
+  --border-hover: rgba(217, 119, 6, 0.45);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --spotlight: rgba(217, 119, 6, 0.09);
+  --profile-border: #000000;
+  --btn-primary-bg: #18181b;
+  --btn-primary-text: #faf8f5;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Magic UI Border Beam Animation */
+@keyframes border-beam-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.border-beam-ring {
+  animation: border-beam-spin 7s linear infinite;
+}
+
+/* Magic UI Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-group:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* EQ animation in YT Flow phone widget */
+@keyframes eq-beat {
+  to {
+    transform: scaleY(0.4);
+  }
+}
+
+.eq-bar {
+  animation: eq-beat 1.05s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-ring,
+  .marquee-track,
+  .eq-bar {
+    animation: none !important;
+  }
+}

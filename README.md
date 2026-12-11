@@ -1,17 +1,20 @@
-# Ashish Sharma — App Developer Portfolio
+# Ashish Sharma — App Developer Portfolio (React + Motion Edition)
 
 Modern, responsive portfolio and CV for **Ashish Sharma**, a Flutter & Firebase App Developer based in Kolkata, India.
 
-**Live Website:** https://devloperashish.cv/
+**Live Website:** https://devloperashish.cv/  
+*(Static Option A backup is preserved on the `option-a-static` branch.)*
 
-## Highlights
-- **Sunset Obsidian & Light Theme**: Deep obsidian dark theme with warm amber accents and matching warm light mode persisted in `localStorage`.
-- **Smooth Motion**: GSAP + ScrollTrigger choreographed reveals paired with Lenis momentum scrolling (respects `prefers-reduced-motion`).
-- **Interactive Components**: Bento Grid About & Live Kolkata IST clock, interactive Tech Stack switcher, YT Flow Android phone mockup, Pro Calculator mode preview, slide-over Architecture Drawer, and 1-click email copy.
-- **Contact & SEO**: EmailJS validated contact form, Telegram (`@Developer_ashish_007`), GitHub (`itx-ashu-5k`), JSON-LD `Person` / `ProfilePage` schema, `robots.txt`, and `sitemap.xml`.
+## Stack & Components
+- **React 18 + Vite + Tailwind CSS**
+- **Framer Motion** (`layoutId` spring tab switchers, `BlurFade` reveals, `AnimatePresence` slide-over drawer, spring Floating Dock)
+- **Lenis** smooth momentum scrolling
+- **Aceternity / Magic UI Style Primitives**: Cursor `SpotlightCard`, rotating `BorderBeam`, `InteractiveMarquee`, and `FloatingDockNav`
+- **Contact & SEO**: `@emailjs/browser`, Telegram (`@Developer_ashish_007`), GitHub (`itx-ashu-5k`), JSON-LD `Person` / `ProfilePage` schema, `robots.txt`, and `sitemap.xml`
 
-## Tech Stack
-- HTML5 (Semantic Markup & JSON-LD)
-- CSS3 (Design Tokens, Bento Grid, Glassmorphism, Spotlight Glow)
-- Vanilla JavaScript (ES6+)
-- GSAP 3 + ScrollTrigger, Lenis, EmailJS
+## Scripts
+```bash
+pnpm install
+pnpm dev
+pnpm build
+```
