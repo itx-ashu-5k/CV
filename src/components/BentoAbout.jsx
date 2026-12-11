@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Copy } from 'lucide-react';
-import { EMAIL_ADDRESS, MARQUEE_STACK, STACK_CATEGORIES } from '../data/portfolio';
+import { ArrowUpRight, Copy, GitBranch, PackageCheck } from 'lucide-react';
+import { EMAIL_ADDRESS, GITHUB_URL, MARQUEE_STACK, STACK_CATEGORIES } from '../data/portfolio';
 import { BlurFade, SpotlightCard } from './ui/MotionPrimitives';
+
+const STATS_CACHE_KEY = 'gh_stats_cache_v1';
 
 export default function BentoAbout({ onCopyEmail }) {
   const [istTime, setIstTime] = useState('--:--');
   const [activeStack, setActiveStack] = useState('mobile');
+  const [ghStats, setGhStats] = useState({
+    publicRepos: 3,
+    ytRelease: 'v1.9.9',
+    loaded: false,
+  });
 
   useEffect(() => {
     function updateClock() {
@@ -28,6 +35,49 @@ export default function BentoAbout({ onCopyEmail }) {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    try {
+      const cached = sessionStorage.getItem(STATS_CACHE_KEY);
+      if (cached) {
+        setGhStats({ ...JSON.parse(cached), loaded: true });
+        return undefined;
+      }
+    } catch {
+      // ignore storage access issues
+    }
+
+    const controller = new AbortController();
+    Promise.allSettled([
+      fetch('https://api.github.com/users/itx-ashu-5k', { signal: controller.signal }).then((r) =>
+        r.ok ? r.json() : null
+      ),
+      fetch('https://api.github.com/repos/itx-ashu-5k/yt-flow/releases/latest', {
+        signal: controller.signal,
+      }).then((r) => (r.ok ? r.json() : null)),
+    ])
+      .then(([userRes, relRes]) => {
+        const nextStats = {
+          publicRepos:
+            userRes.status === 'fulfilled' && userRes.value?.public_repos
+              ? userRes.value.public_repos
+              : 3,
+          ytRelease:
+            relRes.status === 'fulfilled' && relRes.value?.tag_name
+              ? relRes.value.tag_name
+              : 'v1.9.9',
+        };
+        setGhStats({ ...nextStats, loaded: true });
+        try {
+          sessionStorage.setItem(STATS_CACHE_KEY, JSON.stringify(nextStats));
+        } catch {
+          // ignore
+        }
+      })
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, []);
+
   const currentStack = STACK_CATEGORIES[activeStack];
 
   return (
@@ -44,7 +94,7 @@ export default function BentoAbout({ onCopyEmail }) {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {/* Card 1: Engineering Bio (2 cols) */}
-          <BlurFade delay={0.05} className="md:col-span-2">
+          <BlurFade delay={0.04} className="md:col-span-2">
             <SpotlightCard className="flex h-full flex-col justify-between p-6 sm:p-7">
               <div>
                 <div className="mb-3 font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
@@ -73,7 +123,7 @@ export default function BentoAbout({ onCopyEmail }) {
           </BlurFade>
 
           {/* Card 2: Live Kolkata IST Clock (1 col) */}
-          <BlurFade delay={0.1}>
+          <BlurFade delay={0.08}>
             <SpotlightCard className="flex h-full flex-col justify-between p-6 sm:p-7">
               <div className="font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
                 Location &amp; Time
@@ -90,7 +140,7 @@ export default function BentoAbout({ onCopyEmail }) {
           </BlurFade>
 
           {/* Card 3: Framer Motion layoutId Tech Stack Switcher (1 col) */}
-          <BlurFade delay={0.14}>
+          <BlurFade delay={0.1}>
             <SpotlightCard className="flex h-full flex-col justify-between p-6 sm:p-7">
               <div>
                 <div className="mb-4 flex items-center justify-between gap-2">
@@ -130,10 +180,10 @@ export default function BentoAbout({ onCopyEmail }) {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeStack}
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18 }}
                   >
                     <div className="mb-4 flex flex-wrap gap-1.5">
                       {currentStack.pills.map((pill) => (
@@ -153,7 +203,7 @@ export default function BentoAbout({ onCopyEmail }) {
           </BlurFade>
 
           {/* Card 4: Dart Snippet + Magic UI Infinite Marquee (2 cols) */}
-          <BlurFade delay={0.18} className="md:col-span-2">
+          <BlurFade delay={0.14} className="md:col-span-2">
             <SpotlightCard className="flex h-full flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3">
@@ -203,6 +253,56 @@ export default function BentoAbout({ onCopyEmail }) {
                       {tech}
                     </span>
                   ))}
+                </div>
+              </div>
+            </SpotlightCard>
+          </BlurFade>
+
+          {/* Card 5: Live GitHub & YT Flow Stats Bento Strip (3 cols) */}
+          <BlurFade delay={0.18} className="md:col-span-3">
+            <SpotlightCard className="p-5 sm:p-6">
+              <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/25 bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <GitBranch className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                      Public GitHub Repos
+                    </span>
+                    <strong className="font-display text-lg">{ghStats.publicRepos} Repositories</strong>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-500/25 bg-[var(--accent-soft)] text-[var(--accent)]">
+                    <PackageCheck className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                      YT Flow Latest Build
+                    </span>
+                    <strong className="font-display text-lg">{ghStats.ytRelease} Live</strong>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="block font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                    Core Focus
+                  </span>
+                  <strong className="font-display text-base">Flutter · Kotlin · Firebase</strong>
+                </div>
+
+                <div className="flex sm:justify-end">
+                  <a
+                    href={GITHUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2 font-mono text-xs font-semibold transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
+                  >
+                    <span>@itx-ashu-5k</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
             </SpotlightCard>

@@ -42,11 +42,71 @@ export const STACK_CATEGORIES = {
   },
 };
 
-export const CALC_MODES = {
-  sci: { label: 'Scientific', expr: 'sin(45°) + √(144)', ans: '= 12.7071' },
-  conv: { label: 'Converter', expr: '12.5 GB → Megabytes', ans: '= 12,800 MB' },
-  fin: { label: 'EMI / GST', expr: '₹5,00,000 · 9% · 3 yrs', ans: '₹15,900 / mo' },
-};
+export const CONVERTER_PRESETS = [
+  { id: 'data', label: 'Data', expr: '12.5 GB → Megabytes', ans: '= 12,800 MB' },
+  { id: 'temp', label: 'Temp', expr: '37 °C → Fahrenheit', ans: '= 98.6 °F' },
+  { id: 'speed', label: 'Speed', expr: '100 km/h → mph', ans: '= 62.14 mph' },
+];
+
+export const FINANCE_PRESETS = [
+  { id: 'emi', label: 'Loan EMI', expr: '₹5,00,000 · 9% · 3 yrs', ans: '₹15,900 / mo' },
+  { id: 'gst', label: '18% GST', expr: '₹1,000 + 18% GST', ans: '₹1,180 total' },
+  { id: 'disc', label: 'Discount', expr: '₹2,499 · 20% OFF', ans: '₹1,999.20' },
+];
+
+export const PROCESS_STEPS = [
+  {
+    id: 'discovery',
+    step: '01',
+    title: 'Discovery & Scope',
+    duration: '1–2 Days',
+    summary: 'We align on core user flows, target devices, backend needs, and realistic milestones via Telegram or email.',
+    deliverables: ['Feature checklist', 'Screen flow outline', 'Tech & timeline plan'],
+  },
+  {
+    id: 'architecture',
+    step: '02',
+    title: 'UI & Architecture',
+    duration: '2–4 Days',
+    summary: 'Clean Material 3 / responsive UI structure paired with modular state management and offline-first data models.',
+    deliverables: ['Interactive UI screens', 'State & folder structure', 'Firebase / SQLite schema'],
+  },
+  {
+    id: 'build',
+    step: '03',
+    title: 'Build & Motion',
+    duration: '1–3 Weeks',
+    summary: 'Iterative builds with APK previews so you can test real performance, animations, and edge cases early.',
+    deliverables: ['Test APK / preview link', 'API & auth integration', '60fps performance tuning'],
+  },
+  {
+    id: 'ship',
+    step: '04',
+    title: 'Ship & Support',
+    duration: 'Launch + Support',
+    summary: 'Signed APK & Play Store AAB deliverables, clean Git repository handoff, SEO setup, and post-launch fixes.',
+    deliverables: ['Signed APK / AAB', 'Clean source code', 'Post-launch bug support'],
+  },
+];
+
+export const FAQS = [
+  {
+    q: 'How long does a custom Flutter app take to build?',
+    a: 'A focused MVP or utility app usually takes 1 to 2 weeks, while multi-screen apps with Firebase authentication, real-time sync, and custom animations take 3 to 5 weeks depending on scope.',
+  },
+  {
+    q: 'Do you provide Play Store-ready signed APK and AAB files?',
+    a: 'Yes. Every Android app build includes release-signed .apk and Google Play .aab deliverables along with clean source code.',
+  },
+  {
+    q: 'Can you integrate Firebase Auth, Cloud Firestore, and notifications?',
+    a: 'Yes — Firebase Authentication, Firestore data modeling with strict Security Rules, FCM push notifications, and offline caching are part of my core stack.',
+  },
+  {
+    q: 'How do we start a project or discuss pricing?',
+    a: 'Send your idea or requirements on Telegram (@Developer_ashish_007) or through the contact form below. I reply with a clear scope breakdown and timeline.',
+  },
+];
 
 export const PROJECTS = [
   {
@@ -116,7 +176,7 @@ export const PROJECTS = [
     stack: ['React', 'Tailwind CSS', 'Framer Motion', 'Lenis', 'EmailJS'],
     githubUrl: 'https://github.com/itx-ashu-5k/CV',
     seoMetrics: [
-      { value: 'Spring', label: 'Motion Physics' },
+      { value: '60fps', label: 'GPU Motion' },
       { value: 'JSON-LD', label: 'Google Verified' },
       { value: 'CI/CD', label: 'GitHub Actions' },
     ],
@@ -126,7 +186,7 @@ export const PROJECTS = [
         'Component-driven React portfolio featuring Aceternity/Magic UI spotlight cards, BorderBeam accents, Floating Dock nav, and full technical SEO.',
       points: [
         'Custom Sunset Obsidian & Warm Alabaster theme tokens with zero flash before first paint.',
-        'Framer Motion layoutId spring transitions, BlurFade viewport reveals, and Lenis smooth scrolling.',
+        'GPU-composited Framer Motion layoutId spring transitions and Lenis smooth desktop wheel scrolling.',
         'Verified on Google Search Console with canonical metadata, sitemap.xml, and Person/ProfilePage JSON-LD.',
         'Direct EmailJS contact integration with validation and Telegram quick reach.',
       ],

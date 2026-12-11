@@ -1,20 +1,22 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
-export function BlurFade({ children, delay = 0, yOffset = 18, className = '' }) {
+export function BlurFade({ children, delay = 0, yOffset = 16, className = '' }) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
   }
 
+  // Pure GPU transform + opacity (no animated CSS filter: blur for 60/120fps mobile smoothness)
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: yOffset, filter: 'blur(8px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: yOffset, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
+      style={{ willChange: 'transform, opacity' }}
     >
       {children}
     </motion.div>
@@ -23,13 +25,29 @@ export function BlurFade({ children, delay = 0, yOffset = 18, className = '' }) 
 
 export function SpotlightCard({ children, className = '', as: Component = 'div', ...props }) {
   const cardRef = useRef(null);
+  const rafRef = useRef(null);
+  const canHoverRef = useRef(false);
+
+  useEffect(() => {
+    canHoverRef.current = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   function handleMouseMove(e) {
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    if (!canHoverRef.current || !cardRef.current) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      const el = cardRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${clientX - rect.left}px`);
+      el.style.setProperty('--my', `${clientY - rect.top}px`);
+    });
   }
 
   return (
@@ -69,6 +87,7 @@ export function BorderBeam({ className = '' }) {
         style={{
           background:
             'conic-gradient(from 0deg, transparent 0deg 260deg, rgba(245, 158, 11, 0.9) 310deg, #fb923c 340deg, transparent 360deg)',
+          willChange: 'transform',
         }}
       />
     </div>

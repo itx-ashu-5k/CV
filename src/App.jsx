@@ -6,11 +6,12 @@ import BentoAbout from './components/BentoAbout';
 import ContactSection from './components/ContactSection';
 import FloatingDockNav from './components/FloatingDockNav';
 import HeroSection from './components/HeroSection';
+import ProcessFaqSection from './components/ProcessFaqSection';
 import ProjectsShowcase from './components/ProjectsShowcase';
 import ServicesSection from './components/ServicesSection';
 import { EMAIL_ADDRESS, GITHUB_URL, TELEGRAM_URL } from './data/portfolio';
 
-const SECTION_IDS = ['hero', 'about', 'projects', 'services', 'contact'];
+const SECTION_IDS = ['hero', 'about', 'projects', 'services', 'process', 'contact'];
 
 export default function App() {
   const prefersReduced = useReducedMotion();
@@ -25,13 +26,15 @@ export default function App() {
   const toastTimerRef = useRef(null);
 
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
-  // Lenis Momentum Scroll
+  // Desktop-only Lenis smooth wheel (mobile keeps 100% native touch scroll)
   useEffect(() => {
     if (prefersReduced) return undefined;
+    if (!window.matchMedia('(pointer: fine)').matches) return undefined;
+
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -61,23 +64,28 @@ export default function App() {
     }
   }, [drawerProject]);
 
-  // Active Section Tracking
+  // Zero-thrash active section tracking via IntersectionObserver
   useEffect(() => {
-    function handleScroll() {
-      const scrollPos = window.scrollY + 180;
-      let current = 'hero';
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (el && scrollPos >= el.offsetTop) {
-          current = id;
-        }
-      }
-      setActiveSection(current);
-    }
+    if (!('IntersectionObserver' in window)) return undefined;
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            setActiveSection(id === 'process' ? 'services' : id);
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   const navigateTo = useCallback((id) => {
@@ -100,34 +108,37 @@ export default function App() {
   const notify = useCallback((message, isError = false) => {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setToast({ message, isError, id: Date.now() });
-    toastTimerRef.current = setTimeout(() => setToast(null), 3300);
+    toastTimerRef.current = setTimeout(() => setToast(null), 3200);
   }, []);
 
-  const handleCopyEmail = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL_ADDRESS);
-      notify(`Email copied: ${EMAIL_ADDRESS}`);
-    } catch {
-      notify(EMAIL_ADDRESS);
-    }
-  }, [notify]);
+  const copyText = useCallback(
+    async (text, label) => {
+      try {
+        await navigator.clipboard.writeText(text);
+        notify(`${label} copied: ${text}`);
+      } catch {
+        notify(text);
+      }
+    },
+    [notify]
+  );
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen">
-        {/* Ambient Sunset Background */}
+        {/* Lightweight GPU Sunset Atmosphere (Pre-softened radial gradients, zero blur filter lag) */}
         <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
           <div
-            className="absolute -right-28 -top-36 h-[min(560px,75vw)] w-[min(560px,75vw)] rounded-full opacity-45 blur-[110px]"
+            className="absolute -right-28 -top-36 h-[min(640px,85vw)] w-[min(640px,85vw)] rounded-full"
             style={{
               background:
-                'radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(234, 88, 12, 0.08) 55%, transparent 75%)',
+                'radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, rgba(234, 88, 12, 0.05) 38%, transparent 70%)',
             }}
           />
           <div
-            className="absolute -left-36 bottom-[10%] h-[min(460px,65vw)] w-[min(460px,65vw)] rounded-full opacity-40 blur-[110px]"
+            className="absolute -left-36 bottom-[8%] h-[min(520px,75vw)] w-[min(520px,75vw)] rounded-full"
             style={{
-              background: 'radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(245, 158, 11, 0.11) 0%, rgba(245, 158, 11, 0.03) 40%, transparent 70%)',
             }}
           />
           <div
@@ -158,10 +169,11 @@ export default function App() {
 
         <main>
           <HeroSection onExplore={() => navigateTo('projects')} />
-          <BentoAbout onCopyEmail={handleCopyEmail} />
+          <BentoAbout onCopyEmail={() => copyText(EMAIL_ADDRESS, 'Email')} />
           <ProjectsShowcase onOpenDrawer={setDrawerProject} />
           <ServicesSection />
-          <ContactSection onNotify={notify} />
+          <ProcessFaqSection />
+          <ContactSection onNotify={notify} onCopyText={copyText} />
         </main>
 
         <footer className="relative z-10 mt-6 border-t border-[var(--border)] pb-24 pt-8 md:pb-8">

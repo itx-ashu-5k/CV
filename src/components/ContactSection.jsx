@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { Mail, Send } from 'lucide-react';
+import { Copy, Mail, Send } from 'lucide-react';
 import {
   EMAILJS_CONFIG,
   EMAIL_ADDRESS,
@@ -12,7 +12,7 @@ import { BlurFade, SpotlightCard } from './ui/MotionPrimitives';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function ContactSection({ onNotify }) {
+export default function ContactSection({ onNotify, onCopyText }) {
   const formRef = useRef(null);
   const nameRef = useRef(null);
   const emailRef = useRef(null);
@@ -62,12 +62,18 @@ export default function ContactSection({ onNotify }) {
     }
   }
 
+  function handleQuickCopy(e, text, label) {
+    e.preventDefault();
+    e.stopPropagation();
+    onCopyText(text, label);
+  }
+
   return (
     <section id="contact" className="relative z-10 py-20 md:py-24">
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
         <BlurFade className="mb-10">
           <span className="mb-2 inline-block font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-            04 / Contact
+            05 / Contact
           </span>
           <h2 className="max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
             Let&apos;s build something together.
@@ -91,16 +97,27 @@ export default function ContactSection({ onNotify }) {
               <div className="flex flex-col gap-3">
                 <a href={`mailto:${EMAIL_ADDRESS}`} className="block transition-transform hover:translate-x-1">
                   <SpotlightCard className="p-4">
-                    <div className="flex items-center gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] transition-colors group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[#09090b]">
-                        <Mail className="h-4 w-4" aria-hidden="true" />
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-4">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] transition-colors group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[#09090b]">
+                          <Mail className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                            Email
+                          </span>
+                          <span className="block truncate text-sm font-semibold">{EMAIL_ADDRESS}</span>
+                        </div>
                       </div>
-                      <div className="min-w-0">
-                        <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                          Email
-                        </span>
-                        <span className="block truncate text-sm font-semibold">{EMAIL_ADDRESS}</span>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => handleQuickCopy(e, EMAIL_ADDRESS, 'Email')}
+                        aria-label="Copy email address"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      >
+                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        <span>Copy</span>
+                      </button>
                     </div>
                   </SpotlightCard>
                 </a>
@@ -112,16 +129,27 @@ export default function ContactSection({ onNotify }) {
                   className="block transition-transform hover:translate-x-1"
                 >
                   <SpotlightCard className="p-4">
-                    <div className="flex items-center gap-4">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] transition-colors group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[#09090b]">
-                        <Send className="h-4 w-4" aria-hidden="true" />
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex min-w-0 items-center gap-4">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] transition-colors group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[#09090b]">
+                          <Send className="h-4 w-4" aria-hidden="true" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                            Telegram
+                          </span>
+                          <span className="block truncate text-sm font-semibold">{TELEGRAM_HANDLE}</span>
+                        </div>
                       </div>
-                      <div className="min-w-0">
-                        <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                          Telegram
-                        </span>
-                        <span className="block truncate text-sm font-semibold">{TELEGRAM_HANDLE}</span>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => handleQuickCopy(e, TELEGRAM_HANDLE, 'Telegram username')}
+                        aria-label="Copy Telegram username"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      >
+                        <Copy className="h-3 w-3" aria-hidden="true" />
+                        <span>Copy</span>
+                      </button>
                     </div>
                   </SpotlightCard>
                 </a>

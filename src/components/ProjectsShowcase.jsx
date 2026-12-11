@@ -1,7 +1,80 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CALC_MODES, PROJECTS } from '../data/portfolio';
+import { CONVERTER_PRESETS, FINANCE_PRESETS, PROJECTS } from '../data/portfolio';
 import { BlurFade, BorderBeam, SpotlightCard } from './ui/MotionPrimitives';
+
+function safeEvaluate(expr) {
+  const cleaned = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/\s+/g, '');
+  if (!cleaned || !/^[0-9+\-*/.%()]+$/.test(cleaned)) return 'Error';
+  // Tokenize numbers and operators without eval()
+  const tokens = cleaned.match(/(\d+(?:\.\d+)?|[+\-*/%()])/g);
+  if (!tokens) return 'Error';
+
+  let pos = 0;
+  function peek() {
+    return tokens[pos];
+  }
+  function next() {
+    return tokens[pos++];
+  }
+
+  function parseFactor() {
+    const t = peek();
+    if (t === '+') {
+      next();
+      return parseFactor();
+    }
+    if (t === '-') {
+      next();
+      return -parseFactor();
+    }
+    if (t === '(') {
+      next();
+      const val = parseExpr();
+      if (peek() === ')') next();
+      return val;
+    }
+    const num = Number(next());
+    if (Number.isNaN(num)) throw new Error('NaN');
+    if (peek() === '%') {
+      next();
+      return num / 100;
+    }
+    return num;
+  }
+
+  function parseTerm() {
+    let left = parseFactor();
+    while (peek() === '*' || peek() === '/') {
+      const op = next();
+      const right = parseFactor();
+      if (op === '*') left *= right;
+      else {
+        if (right === 0) throw new Error('Div0');
+        left /= right;
+      }
+    }
+    return left;
+  }
+
+  function parseExpr() {
+    let left = parseTerm();
+    while (peek() === '+' || peek() === '-') {
+      const op = next();
+      const right = parseTerm();
+      left = op === '+' ? left + right : left - right;
+    }
+    return left;
+  }
+
+  try {
+    const result = parseExpr();
+    if (pos !== tokens.length || !Number.isFinite(result)) return 'Error';
+    return String(Number(result.toFixed(6)));
+  } catch {
+    return 'Error';
+  }
+}
 
 function YtFlowPhonePreview() {
   const [phoneTab, setPhoneTab] = useState('dl');
@@ -54,10 +127,10 @@ function YtFlowPhonePreview() {
             {phoneTab === 'dl' ? (
               <motion.div
                 key="dl"
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18 }}
               >
                 <div className="mb-3.5 rounded-xl border border-amber-400/25 bg-amber-400/10 p-3">
                   <span className="mb-0.5 block font-mono text-[10px] uppercase text-amber-400">
@@ -86,10 +159,10 @@ function YtFlowPhonePreview() {
             ) : (
               <motion.div
                 key="audio"
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18 }}
               >
                 <div className="mb-4 rounded-xl border border-amber-400/25 bg-amber-400/10 p-3">
                   <span className="mb-0.5 block font-mono text-[10px] uppercase text-amber-400">
@@ -116,22 +189,66 @@ function YtFlowPhonePreview() {
   );
 }
 
+const KEYPAD = [
+  ['C', '⌫', '√', '÷'],
+  ['7', '8', '9', '×'],
+  ['4', '5', '6', '-'],
+  ['1', '2', '3', '+'],
+  ['0', '.', '%', '='],
+];
+
 function MiniCalcWidget() {
-  const [mode, setMode] = useState('sci');
-  const current = CALC_MODES[mode];
+  const [mode, setMode] = useState('calc');
+  const [calc, setCalc] = useState({ expr: '25×4+12', ans: '112' });
+  const [convIdx, setConvIdx] = useState(0);
+  const [finIdx, setFinIdx] = useState(0);
+
+  function handleKey(key) {
+    setCalc((prev) => {
+      if (key === 'C') return { expr: '', ans: '0' };
+
+      if (key === '⌫') {
+        const next = prev.expr.slice(0, -1);
+        return { expr: next, ans: next ? safeEvaluate(next) : '0' };
+      }
+
+      if (key === '√') {
+        const val = Number(safeEvaluate(prev.expr));
+        if (!Number.isNaN(val) && val >= 0) {
+          const root = String(Number(Math.sqrt(val).toFixed(6)));
+          return { expr: `√(${prev.expr || '0'})`, ans: root };
+        }
+        return { ...prev, ans: 'Error' };
+      }
+
+      if (key === '=') {
+        const res = safeEvaluate(prev.expr);
+        return { expr: res !== 'Error' ? res : prev.expr, ans: res };
+      }
+
+      const base = prev.expr.startsWith('√(') ? prev.ans : prev.expr;
+      const next = base === '0' && /\d/.test(key) ? key : base + key;
+      const live = safeEvaluate(next);
+      return { expr: next, ans: live !== 'Error' ? live : prev.ans };
+    });
+  }
 
   return (
     <div className="mb-5 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5">
       <div className="mb-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Pro Calculator modes">
-        {Object.entries(CALC_MODES).map(([key, item]) => {
-          const active = mode === key;
+        {[
+          { id: 'calc', label: 'Live Calc' },
+          { id: 'conv', label: 'Converter' },
+          { id: 'fin', label: 'EMI / GST' },
+        ].map((item) => {
+          const active = mode === item.id;
           return (
             <button
-              key={key}
+              key={item.id}
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setMode(key)}
+              onClick={() => setMode(item.id)}
               className={`relative rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
                 active ? 'text-[#09090b]' : 'text-[var(--text-muted)]'
               }`}
@@ -150,17 +267,107 @@ function MiniCalcWidget() {
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div
-          key={mode}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.18 }}
-          className="flex flex-wrap items-baseline justify-between gap-2 font-mono"
-        >
-          <span className="text-xs text-[var(--text-muted)]">{current.expr}</span>
-          <strong className="text-sm text-[var(--accent)]">{current.ans}</strong>
-        </motion.div>
+        {mode === 'calc' && (
+          <motion.div
+            key="calc"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16 }}
+          >
+            <div className="mb-2.5 flex items-baseline justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono">
+              <span className="truncate text-xs text-[var(--text-muted)]">{calc.expr || '0'}</span>
+              <strong className="shrink-0 text-sm text-[var(--accent)]">= {calc.ans}</strong>
+            </div>
+            <div className="grid grid-cols-4 gap-1.5 font-mono">
+              {KEYPAD.flat().map((key) => {
+                const isEq = key === '=';
+                const isOp = ['+', '-', '×', '÷', 'C', '⌫', '√', '%'].includes(key);
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => handleKey(key)}
+                    aria-label={`Calculator key ${key}`}
+                    className={`rounded-lg py-1.5 text-xs font-semibold transition-transform active:scale-95 ${
+                      isEq
+                        ? 'bg-[var(--accent)] text-[#09090b]'
+                        : isOp
+                        ? 'border border-[var(--border)] bg-[var(--bg-card)] text-[var(--accent)] hover:border-[var(--border-hover)]'
+                        : 'border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)] hover:border-[var(--border-hover)]'
+                    }`}
+                  >
+                    {key}
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+
+        {mode === 'conv' && (
+          <motion.div
+            key="conv"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16 }}
+            className="space-y-2.5"
+          >
+            <div className="flex flex-wrap gap-1.5">
+              {CONVERTER_PRESETS.map((p, idx) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setConvIdx(idx)}
+                  className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                    convIdx === idx
+                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                      : 'border-[var(--border)] text-[var(--text-muted)]'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono">
+              <span className="text-xs text-[var(--text-muted)]">{CONVERTER_PRESETS[convIdx].expr}</span>
+              <strong className="text-sm text-[var(--accent)]">{CONVERTER_PRESETS[convIdx].ans}</strong>
+            </div>
+          </motion.div>
+        )}
+
+        {mode === 'fin' && (
+          <motion.div
+            key="fin"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.16 }}
+            className="space-y-2.5"
+          >
+            <div className="flex flex-wrap gap-1.5">
+              {FINANCE_PRESETS.map((p, idx) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setFinIdx(idx)}
+                  className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                    finIdx === idx
+                      ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                      : 'border-[var(--border)] text-[var(--text-muted)]'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono">
+              <span className="text-xs text-[var(--text-muted)]">{FINANCE_PRESETS[finIdx].expr}</span>
+              <strong className="text-sm text-[var(--accent)]">{FINANCE_PRESETS[finIdx].ans}</strong>
+            </div>
+          </motion.div>
+        )}
       </AnimatePresence>
     </div>
   );
@@ -228,10 +435,10 @@ export default function ProjectsShowcase({ onOpenDrawer }) {
               <motion.div
                 key={featured.id}
                 layout
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.35 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.3 }}
               >
                 <SpotlightCard className="relative p-6 sm:p-8 lg:p-9">
                   <BorderBeam />
@@ -306,10 +513,10 @@ export default function ProjectsShowcase({ onOpenDrawer }) {
                   <motion.div
                     key={project.id}
                     layout
-                    initial={{ opacity: 0, y: 18 }}
+                    initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.3 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.28 }}
                   >
                     <SpotlightCard className="flex h-full flex-col justify-between p-6 sm:p-7">
                       <div>
