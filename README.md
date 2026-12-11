@@ -1,24 +1,17 @@
 # Ashish Sharma — App Developer Portfolio
 
-A clean, responsive monochrome portfolio and CV website for **Ashish Sharma**, an App Developer based in Kolkata specializing in Flutter, Dart, Firebase, and modern web development.
+Modern, responsive portfolio and CV for **Ashish Sharma**, a Flutter & Firebase App Developer based in Kolkata, India.
 
 **Live Website:** https://devloperashish.cv/
 
-## Features
-- **Monochrome UI**: Strict Black & White theme with Dark/Light mode toggle persisted in `localStorage`.
-- **Responsive Design**: Optimized for mobile, tablet, laptop, desktop, and print.
-- **Interactive UX**: Typing animation, scroll reveal, animated skill progress bars, 3D tilt project cards, case study & article modals, and EmailJS contact form with validation.
-- **SEO Ready**: Canonical URL, Open Graph & Twitter Card metadata, JSON-LD `Person` / `WebSite` structured data, `robots.txt`, and `sitemap.xml`.
+## Highlights
+- **Sunset Obsidian & Light Theme**: Deep obsidian dark theme with warm amber accents and matching warm light mode persisted in `localStorage`.
+- **Smooth Motion**: GSAP + ScrollTrigger choreographed reveals paired with Lenis momentum scrolling (respects `prefers-reduced-motion`).
+- **Interactive Components**: Bento Grid About & Live Kolkata IST clock, interactive Tech Stack switcher, YT Flow Android phone mockup, Pro Calculator mode preview, slide-over Architecture Drawer, and 1-click email copy.
+- **Contact & SEO**: EmailJS validated contact form, Telegram (`@Developer_ashish_007`), GitHub (`itx-ashu-5k`), JSON-LD `Person` / `ProfilePage` schema, `robots.txt`, and `sitemap.xml`.
 
 ## Tech Stack
-- HTML5 (Semantic markup + JSON-LD)
-- CSS3 (Custom Properties, Flexbox, Grid, Responsive Breakpoints)
-- JavaScript (Vanilla ES6+)
-- EmailJS (`@emailjs/browser`)
-
-## Structure
-- `index.html` — Main portfolio document, SEO metadata, modals, and structured data
-- `css/style.css` — Theme variables, component styling, animations, and responsive layout
-- `js/main.js` — Theme persistence, navigation, EmailJS contact form, modals, and observers
-- `assets/` — Optimized WebP/JPEG profile and project images
-- `robots.txt` & `sitemap.xml` — Search engine crawling and indexing configuration
+- HTML5 (Semantic Markup & JSON-LD)
+- CSS3 (Design Tokens, Bento Grid, Glassmorphism, Spotlight Glow)
+- Vanilla JavaScript (ES6+)
+- GSAP 3 + ScrollTrigger, Lenis, EmailJS

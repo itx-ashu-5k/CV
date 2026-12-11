@@ -9,7 +9,7 @@
         content="Official portfolio of Ashish Sharma (itx-ashu-5k), an App Developer in Kolkata specializing in Flutter, Dart, Firebase, and modern responsive web applications.">
     <meta name="author" content="Ashish Sharma">
     <meta name="keywords"
-        content="Ashish Sharma, Ashish Sharma App Developer, Ashish Sharma Kolkata, Flutter Developer Kolkata, Firebase Developer, Mobile App Developer India, itx-ashu-5k">
+        content="Ashish Sharma, Ashish Sharma App Developer, Ashish Sharma Kolkata, Flutter Developer Kolkata, Firebase Developer, Mobile App Developer India, itx-ashu-5k, YT Flow">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="google-site-verification" content="4cIg0WTHb70CmfKPaDOaIU7eCSsRCqUJDCSTn27rzQY">
     <meta name="google-site-verification" content="fMUamJozblMA92glPTds5SVL1DD1CPjccl2xI-TQiU4">
@@ -17,11 +17,11 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-size='34' font-weight='700'%3EA.%3C/text%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Ccircle cx='49' cy='15' r='5' fill='%23f59e0b'/%3E%3Ctext x='46%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fafafa' font-family='sans-serif' font-size='32' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
 
     <!-- Mobile / PWA Meta -->
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -90,7 +90,7 @@
           "url": "https://devloperashish.cv/",
           "image": "https://devloperashish.cv/assets/profile-og.jpg",
           "jobTitle": "Flutter & Firebase App Developer",
-          "description": "App Developer based in Kolkata specializing in Flutter, Dart, Firebase, Android development, and responsive web design.",
+          "description": "App Developer based in Kolkata specializing in Flutter, Dart, Kotlin, Firebase, Android development, and responsive web design.",
           "email": "mailto:ashishkhardah@gmail.com",
           "address": {
             "@type": "PostalAddress",
@@ -102,7 +102,9 @@
             "Flutter",
             "Dart",
             "Firebase",
+            "Kotlin",
             "Android Development",
+            "SQLite",
             "HTML5",
             "CSS3",
             "JavaScript",
@@ -122,58 +124,54 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
 
     <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script type="text/javascript">
-        (function () {
-            if (typeof emailjs !== 'undefined') {
-                emailjs.init("uFwZ8lwDLP2WKTe-w");
-            }
-        })();
-    </script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
 </head>
 
 <body>
-    <!-- Page Preloader -->
-    <div id="preloader" class="preloader" aria-hidden="true">
-        <div class="preloader-inner">
-            <div class="preloader-logo">Ashish.</div>
-            <div class="preloader-bar">
-                <div class="preloader-fill"></div>
-            </div>
-            <p class="preloader-text">Loading...</p>
-        </div>
+    <!-- Ambient Sunset Background Glow & Scroll Progress -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-grid"></div>
     </div>
-
-    <!-- Scroll Progress -->
     <div class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Header -->
+    <!-- Floating Glass Header -->
     <header class="header">
-        <div class="container nav-container">
-            <a href="#hero" class="logo">Ashish.</a>
+        <div class="container nav-pill">
+            <a href="#hero" class="logo">
+                <span class="logo-dot" aria-hidden="true"></span>
+                <span>Ashish</span>
+            </a>
 
             <nav class="nav-menu" id="primary-nav" aria-label="Primary navigation">
                 <ul class="nav-list">
                     <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#skills" class="nav-link">Skills</a></li>
                     <li><a href="#projects" class="nav-link">Projects</a></li>
                     <li><a href="#services" class="nav-link">Services</a></li>
-                    <li><a href="#blog" class="nav-link">Blog</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
 
             <div class="header-actions">
-                <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
-                    <span class="icon-sun" aria-hidden="true">☀</span>
-                    <span class="icon-moon" aria-hidden="true">☾</span>
+                <button id="theme-toggle" class="icon-btn theme-btn" type="button" aria-label="Toggle color theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
                 </button>
                 <button type="button" class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"
                     aria-controls="primary-nav">
@@ -190,314 +188,419 @@
         <section id="hero" class="hero section">
             <div class="container hero-container">
                 <div class="hero-content">
-                    <p class="hero-subtitle">Hi, I'm Ashish Sharma</p>
-                    <h1 class="hero-title">I'm an <span class="hero-role">App Developer</span></h1>
-                    <p class="hero-description">
-                        Based in Kolkata, I design and build fast, scalable mobile and web applications with Flutter,
-                        Firebase, and clean modern code.
+                    <div class="hero-badge hero-stagger">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Available for Flutter &amp; Web Projects</span>
+                    </div>
+
+                    <p class="hero-kicker hero-stagger">Hi, I'm Ashish Sharma</p>
+                    <h1 class="hero-title hero-stagger">I'm an <span class="hero-role">App Developer</span></h1>
+
+                    <p class="hero-description hero-stagger">
+                        Crafting fast, offline-capable Flutter Android apps and responsive web experiences from Kolkata,
+                        India — engineered with clean Dart architecture, Firebase backends, and thoughtful UI motion.
                     </p>
-                    <div class="hero-btns">
-                        <a href="#contact" class="btn btn-primary">Hire Me</a>
-                        <a href="#projects" class="btn btn-outline">View Projects</a>
+
+                    <div class="hero-btns hero-stagger">
+                        <a href="#projects" class="btn btn-primary magnetic">
+                            <span>Explore Projects</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                        <a href="https://t.me/Developer_ashish_007" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-ghost magnetic">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m22 2-7 20-4-9-9-4Z" />
+                                <path d="M22 2 11 13" />
+                            </svg>
+                            <span>Telegram</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-meta hero-stagger">
+                        <div class="meta-chip">
+                            <span class="meta-label">Primary Stack</span>
+                            <span class="meta-val">Flutter · Dart · Firebase</span>
+                        </div>
+                        <div class="meta-chip">
+                            <span class="meta-label">Based In</span>
+                            <span class="meta-val">Kolkata, India</span>
+                        </div>
                     </div>
                 </div>
-                <div class="hero-image">
-                    <div class="img-wrapper">
-                        <img src="assets/profile.webp" alt="Ashish Sharma - Flutter App Developer in Kolkata"
-                            class="profile-img" width="400" height="400" fetchpriority="high" decoding="async">
+
+                <div class="hero-visual">
+                    <div class="portrait-stage">
+                        <div class="portrait-aura" aria-hidden="true"></div>
+                        <div class="img-wrapper">
+                            <img src="assets/profile.webp" alt="Ashish Sharma - App Developer in Kolkata"
+                                class="profile-img" width="400" height="400" fetchpriority="high" decoding="async">
+                        </div>
+                        <div class="float-tag tag-top" aria-hidden="true">
+                            <span class="tag-dot"></span>
+                            <span>Flutter &amp; Kotlin</span>
+                        </div>
+                        <div class="float-tag tag-bottom" aria-hidden="true">
+                            <span>v1.9+ Shipped</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="about section reveal">
+        <!-- Bento About & Craft Section -->
+        <section id="about" class="about section">
             <div class="container">
-                <h2 class="section-title">About Me</h2>
-                <div class="about-content">
-                    <div class="about-text">
+                <div class="section-head gs-reveal">
+                    <span class="section-eyebrow">01 / About &amp; Craft</span>
+                    <h2 class="section-title">Engineering mobile software that feels effortless.</h2>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Bio Bento Card -->
+                    <article class="bento-card bento-bio spotlight-card gs-reveal">
+                        <div class="card-tag">Developer Focus</div>
+                        <h3>Clean architecture, zero bloat, real-world speed.</h3>
                         <p>
-                            I am a passionate Flutter and Firebase developer dedicated to turning ideas into reliable,
-                            user-friendly mobile apps and responsive websites. From clean UI architecture to real-time
-                            cloud backends, I focus on smooth performance and thoughtful user experience.
+                            I build cross-platform mobile apps and web tools with a strong focus on smooth frame pacing,
+                            offline reliability, and maintainable code. From writing custom pure-Dart engines and Kotlin
+                            platform bridges to configuring Firebase cloud sync, I care about every detail users touch.
                         </p>
-                        <p>
-                            <strong>Location:</strong> Kolkata, West Bengal, India<br>
-                            <strong>Current Status:</strong> Available for remote work and freelance projects.
+                        <div class="bio-highlights">
+                            <span>Material 3 UI</span>
+                            <span>Native Android Bridges</span>
+                            <span>Offline Persistence</span>
+                            <span>SEO-First Web</span>
+                        </div>
+                    </article>
+
+                    <!-- Live Kolkata Clock Card -->
+                    <article class="bento-card bento-location spotlight-card gs-reveal">
+                        <div class="card-tag">Location &amp; Time</div>
+                        <div class="clock-display">
+                            <span id="ist-time" class="ist-time">--:--</span>
+                            <span class="ist-zone">IST (UTC+5:30)</span>
+                        </div>
+                        <div class="location-footer">
+                            <strong>Kolkata, West Bengal</strong>
+                            <span>Remote &amp; freelance worldwide</span>
+                        </div>
+                    </article>
+
+                    <!-- Interactive Tech Stack Card -->
+                    <article class="bento-card bento-stack spotlight-card gs-reveal">
+                        <div class="stack-header">
+                            <div class="card-tag">Tech Stack</div>
+                            <div class="stack-tabs" role="tablist" aria-label="Technology categories">
+                                <button type="button" class="stack-tab active" data-stack="mobile" role="tab"
+                                    aria-selected="true">Mobile</button>
+                                <button type="button" class="stack-tab" data-stack="backend" role="tab"
+                                    aria-selected="false">Cloud</button>
+                                <button type="button" class="stack-tab" data-stack="web" role="tab"
+                                    aria-selected="false">Web</button>
+                            </div>
+                        </div>
+                        <div class="stack-pills" id="stack-pills">
+                            <span class="stack-pill">Flutter</span>
+                            <span class="stack-pill">Dart</span>
+                            <span class="stack-pill">Kotlin</span>
+                            <span class="stack-pill">Android SDK</span>
+                            <span class="stack-pill">SQLite</span>
+                            <span class="stack-pill">Material 3</span>
+                        </div>
+                        <p class="stack-note" id="stack-note">
+                            Production Android &amp; iOS interfaces backed by pure-Dart state and native Kotlin plugins.
                         </p>
-                    </div>
+                    </article>
+
+                    <!-- Code Philosophy Card + Quick Email Copy -->
+                    <article class="bento-card bento-code spotlight-card gs-reveal">
+                        <div class="code-topbar">
+                            <div class="code-dots" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="code-filename">ashish_workflow.dart</span>
+                            <button type="button" class="copy-email-btn" id="copy-email-quick"
+                                data-email="ashishkhardah@gmail.com">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                                </svg>
+                                <span>Copy Email</span>
+                            </button>
+                        </div>
+                        <pre class="code-snippet"><code><span class="tok-kw">final</span> developer = <span class="tok-type">AppBuilder</span>(
+  name: <span class="tok-str">'Ashish Sharma'</span>,
+  craft: [<span class="tok-str">'Flutter'</span>, <span class="tok-str">'Firebase'</span>, <span class="tok-str">'Web UI'</span>],
+  priority: <span class="tok-str">'Performance &amp; UX'</span>,
+);</code></pre>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="skills section reveal">
+        <!-- Featured Projects Section -->
+        <section id="projects" class="projects section">
             <div class="container">
-                <h2 class="section-title">My Skills</h2>
-                <div class="skills-grid">
-
-                    <!-- Mobile App -->
-                    <div class="skill-category">
-                        <h3>Mobile App</h3>
-                        <div class="skill-bars">
-                            <div class="skill-bar-item">
-                                <div class="skill-bar-header">
-                                    <span class="skill-name">Flutter</span>
-                                    <span class="skill-percent">90%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" data-width="90"></div>
-                                </div>
-                            </div>
-                            <div class="skill-bar-item">
-                                <div class="skill-bar-header">
-                                    <span class="skill-name">Dart</span>
-                                    <span class="skill-percent">85%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" data-width="85"></div>
-                                </div>
-                            </div>
-                            <div class="skill-bar-item">
-                                <div class="skill-bar-header">
-                                    <span class="skill-name">Android Development</span>
-                                    <span class="skill-percent">75%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" data-width="75"></div>
-                                </div>
-                            </div>
-                        </div>
+                <div class="section-head projects-head gs-reveal">
+                    <div>
+                        <span class="section-eyebrow">02 / Selected Work</span>
+                        <h2 class="section-title">Real apps built and shipped.</h2>
                     </div>
-
-                    <!-- Web Technologies -->
-                    <div class="skill-category">
-                        <h3>Web Technologies</h3>
-                        <div class="skill-bars">
-                            <div class="skill-bar-item">
-                                <div class="skill-bar-header">
-                                    <span class="skill-name">HTML5 / CSS3</span>
-                                    <span class="skill-percent">85%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" data-width="85"></div>
-                                </div>
-                            </div>
-                            <div class="skill-bar-item">
-                                <div class="skill-bar-header">
-                                    <span class="skill-name">JavaScript</span>
-                                    <span class="skill-percent">70%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" data-width="70"></div>
-                                </div>
-                            </div>
-                            <div class="skill-bar-item">
-                                <div class="skill-bar-header">
-                                    <span class="skill-name">Responsive Design</span>
-                                    <span class="skill-percent">80%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" data-width="80"></div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="project-filters" role="group" aria-label="Filter projects">
+                        <button type="button" class="filter-btn active" data-filter="all">All</button>
+                        <button type="button" class="filter-btn" data-filter="flutter">Flutter</button>
+                        <button type="button" class="filter-btn" data-filter="web">Web</button>
                     </div>
-
-                    <!-- Backend & Tools -->
-                    <div class="skill-category">
-                        <h3>Backend &amp; Tools</h3>
-                        <div class="skill-bars">
-                            <div class="skill-bar-item">
-                                <div class="skill-bar-header">
-                                    <span class="skill-name">Firebase</span>
-                                    <span class="skill-percent">88%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" data-width="88"></div>
-                                </div>
-                            </div>
-                            <div class="skill-bar-item">
-                                <div class="skill-bar-header">
-                                    <span class="skill-name">Git / GitHub</span>
-                                    <span class="skill-percent">80%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" data-width="80"></div>
-                                </div>
-                            </div>
-                            <div class="skill-bar-item">
-                                <div class="skill-bar-header">
-                                    <span class="skill-name">VS Code</span>
-                                    <span class="skill-percent">95%</span>
-                                </div>
-                                <div class="progress-track">
-                                    <div class="progress-fill" data-width="95"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
-            </div>
-        </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="projects section reveal">
-            <div class="container">
-                <h2 class="section-title">Featured Projects</h2>
-                <div class="projects-grid">
-                    <!-- Project 1 -->
-                    <article class="project-card tilt-card">
-                        <div class="tilt-glare"></div>
-                        <div class="project-img">
-                            <img src="assets/project1.jpg" alt="E-Commerce App built with Flutter and Firebase"
-                                width="800" height="800" loading="lazy" decoding="async">
-                        </div>
-                        <div class="project-info">
-                            <h3>E-Commerce App</h3>
-                            <p>A full-featured shopping app with cart management, order tracking, and payment integration.</p>
+                <div class="projects-showcase">
+                    <!-- Flagship Project 1: YT Flow -->
+                    <article class="project-feature spotlight-card gs-reveal" data-category="flutter">
+                        <div class="project-feature-info">
+                            <div class="project-badges">
+                                <span class="badge-accent">Flagship App · v1.9.9</span>
+                                <span class="badge-muted">Public Open Source</span>
+                            </div>
+                            <h3>YT Flow</h3>
+                            <p>
+                                Lightweight (&lt;20 MB), ad-free Android video &amp; audio downloader and background music
+                                player for YouTube, Instagram, and Facebook — powered by Flutter, Kotlin, NewPipeExtractor,
+                                MediaMuxer, and LAME MP3.
+                            </p>
                             <div class="tech-stack">
                                 <span>Flutter</span>
-                                <span>Firebase</span>
+                                <span>Kotlin</span>
+                                <span>NewPipeExtractor</span>
+                                <span>MediaCodec</span>
+                                <span>LAME MP3</span>
                             </div>
-                            <div class="project-links">
-                                <button type="button" class="btn-link read-more-btn" data-modal="modal-1">Read Case
-                                    Study</button>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-primary btn-sm open-drawer-btn"
+                                    data-drawer="yt-flow">
+                                    <span>Architecture Details</span>
+                                </button>
+                                <a href="https://itx-ashu-5k.github.io/yt-flow/" class="btn btn-ghost btn-sm"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <span>Official Site</span>
+                                </a>
+                                <a href="https://github.com/itx-ashu-5k/yt-flow" class="link-inline" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span>GitHub →</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Phone Preview Mockup -->
+                        <div class="project-feature-preview">
+                            <div class="phone-frame">
+                                <div class="phone-notch" aria-hidden="true"></div>
+                                <div class="phone-screen">
+                                    <div class="phone-app-header">
+                                        <span class="phone-brand">YT Flow</span>
+                                        <span class="phone-ver">v1.9.9</span>
+                                    </div>
+                                    <div class="phone-mode-pills" role="tablist" aria-label="YT Flow preview tabs">
+                                        <button type="button" class="phone-pill active"
+                                            data-phone-tab="yt-dl">Downloader</button>
+                                        <button type="button" class="phone-pill"
+                                            data-phone-tab="yt-audio">Player</button>
+                                    </div>
+                                    <div class="phone-panel active" id="yt-dl">
+                                        <div class="mock-card">
+                                            <span class="mock-kicker">Stream Extractor</span>
+                                            <strong>1080p / 4K Muxed Video</strong>
+                                            <span class="mock-sub">MediaMuxer + Multi-Audio</span>
+                                        </div>
+                                        <div class="mock-bars">
+                                            <div class="mock-bar-row"><span>MP4 · H.264</span><span>Ready</span></div>
+                                            <div class="mock-progress"><span style="width: 86%"></span></div>
+                                            <div class="mock-bar-row"><span>MP3 · 320 kbps</span><span>ID3</span></div>
+                                            <div class="mock-progress"><span style="width: 100%"></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="phone-panel" id="yt-audio">
+                                        <div class="mock-card">
+                                            <span class="mock-kicker">MediaStyle Service</span>
+                                            <strong>Background Audio Player</strong>
+                                            <span class="mock-sub">Sleep Timer · Earphone Auto-Pause</span>
+                                        </div>
+                                        <div class="mock-eq" aria-hidden="true">
+                                            <span></span><span></span><span></span><span></span><span></span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Project 2 -->
-                    <article class="project-card tilt-card">
-                        <div class="tilt-glare"></div>
-                        <div class="project-img">
-                            <img src="assets/project2.jpg" alt="Task Manager Flutter productivity application"
-                                width="800" height="800" loading="lazy" decoding="async">
-                        </div>
-                        <div class="project-info">
-                            <h3>Task Manager</h3>
-                            <p>Offline-first productivity tool for organizing daily tasks, reminders, and workflows.</p>
+                    <!-- Secondary Real Projects Grid -->
+                    <div class="projects-subgrid">
+                        <!-- Project 2: Pro Calculator -->
+                        <article class="project-card spotlight-card gs-reveal" data-category="flutter">
+                            <div class="project-card-top">
+                                <span class="badge-accent">Flutter · Material 3</span>
+                                <span class="badge-muted">v1.0.0 Signed APK / AAB</span>
+                            </div>
+                            <h3>Pro Calculator</h3>
+                            <p>
+                                Multi-mode Flutter calculator suite featuring a custom Shunting-yard scientific expression
+                                engine, 6-category real-time unit converter, and Loan EMI / GST / Discount tools.
+                            </p>
+
+                            <!-- Mini Interactive Calculator Mode Preview -->
+                            <div class="mini-calc-preview" aria-label="Pro Calculator modes">
+                                <div class="mini-calc-tabs">
+                                    <button type="button" class="mini-tab active" data-calc="sci">Scientific</button>
+                                    <button type="button" class="mini-tab" data-calc="conv">Converter</button>
+                                    <button type="button" class="mini-tab" data-calc="fin">EMI / GST</button>
+                                </div>
+                                <div class="mini-calc-screen" id="mini-calc-screen">
+                                    <span class="calc-expr">sin(45°) + √(144)</span>
+                                    <strong class="calc-ans">= 12.7071</strong>
+                                </div>
+                            </div>
+
                             <div class="tech-stack">
                                 <span>Flutter</span>
-                                <span>SQLite</span>
+                                <span>Dart Engine</span>
+                                <span>SharedPreferences</span>
                             </div>
-                            <div class="project-links">
-                                <button type="button" class="btn-link read-more-btn" data-modal="modal-2">Read Case
-                                    Study</button>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-primary btn-sm open-drawer-btn"
+                                    data-drawer="pro-calc">
+                                    <span>Architecture Details</span>
+                                </button>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <!-- Project 3 -->
-                    <article class="project-card tilt-card">
-                        <div class="tilt-glare"></div>
-                        <div class="project-img">
-                            <img src="assets/project3.jpg" alt="Responsive monochrome developer portfolio website"
-                                width="800" height="800" loading="lazy" decoding="async">
-                        </div>
-                        <div class="project-info">
-                            <h3>Portfolio Website</h3>
-                            <p>Responsive personal portfolio website with monochrome dark/light mode and EmailJS integration.</p>
+                        <!-- Project 3: devloperashish.cv -->
+                        <article class="project-card spotlight-card gs-reveal" data-category="web">
+                            <div class="project-card-top">
+                                <span class="badge-accent">Web · GSAP + Lenis</span>
+                                <span class="badge-muted">Public Open Source</span>
+                            </div>
+                            <h3>devloperashish.cv</h3>
+                            <p>
+                                Custom-domain developer portfolio engineered for instant First Contentful Paint, smooth
+                                inertia scrolling, Sunset Obsidian / Light theming, EmailJS contact, and JSON-LD SEO.
+                            </p>
+
+                            <div class="seo-metrics">
+                                <div class="seo-metric">
+                                    <strong>&lt;300 KB</strong>
+                                    <span>Optimized Assets</span>
+                                </div>
+                                <div class="seo-metric">
+                                    <strong>JSON-LD</strong>
+                                    <span>Google Verified</span>
+                                </div>
+                                <div class="seo-metric">
+                                    <strong>0 Deps</strong>
+                                    <span>Build Footprint</span>
+                                </div>
+                            </div>
+
                             <div class="tech-stack">
-                                <span>HTML/CSS</span>
-                                <span>JavaScript</span>
+                                <span>HTML5 / CSS3</span>
+                                <span>GSAP</span>
+                                <span>Lenis</span>
+                                <span>EmailJS</span>
                             </div>
-                            <div class="project-links">
-                                <button type="button" class="btn-link read-more-btn" data-modal="modal-3">Read Case
-                                    Study</button>
-                                <a href="https://devloperashish.cv/" class="link-text" target="_blank"
-                                    rel="noopener noreferrer">Live Demo</a>
-                                <a href="https://github.com/itx-ashu-5k/CV" class="link-text" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-primary btn-sm open-drawer-btn"
+                                    data-drawer="portfolio-cv">
+                                    <span>Architecture Details</span>
+                                </button>
+                                <a href="https://github.com/itx-ashu-5k/CV" class="link-inline" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span>GitHub →</span>
+                                </a>
                             </div>
-                        </div>
-                    </article>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Services Section -->
-        <section id="services" class="services section reveal">
+        <section id="services" class="services section">
             <div class="container">
-                <h2 class="section-title">Services</h2>
-                <div class="services-grid">
-                    <div class="service-card">
-                        <h3>App Development</h3>
-                        <p>Building cross-platform mobile applications for iOS and Android using Flutter and Dart.</p>
-                    </div>
-                    <div class="service-card">
-                        <h3>Web Development</h3>
-                        <p>Creating fast, accessible, and responsive modern websites tailored to your brand.</p>
-                    </div>
-                    <div class="service-card">
-                        <h3>Backend Integration</h3>
-                        <p>Setting up secure authentication, real-time databases, and API integrations with Firebase.</p>
-                    </div>
+                <div class="section-head gs-reveal">
+                    <span class="section-eyebrow">03 / Services</span>
+                    <h2 class="section-title">How I can help your next product.</h2>
                 </div>
-            </div>
-        </section>
 
-        <!-- Blog Section -->
-        <section id="blog" class="blog section reveal">
-            <div class="container">
-                <h2 class="section-title">Latest Articles</h2>
-                <div class="blog-grid">
-                    <article class="blog-card">
-                        <div class="blog-content">
-                            <span class="blog-date">Oct 12, 2025</span>
-                            <h3>Optimizing Flutter Performance</h3>
-                            <p>Tips and tricks to make your Flutter apps run smoothly at 60fps even on budget devices.</p>
-                            <button type="button" class="btn-link read-more read-more-btn" data-modal="blog-modal-1">Read
-                                Article →</button>
+                <div class="services-grid">
+                    <article class="service-card spotlight-card gs-reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                                <path d="M12 18h.01" />
+                            </svg>
                         </div>
+                        <h3>Flutter App Development</h3>
+                        <p>Production Android and cross-platform apps with Material 3 interfaces, offline storage, and
+                            Play Store release packaging.</p>
                     </article>
-                    <article class="blog-card">
-                        <div class="blog-content">
-                            <span class="blog-date">Sep 28, 2025</span>
-                            <h3>Why Flutter is the Future</h3>
-                            <p>An in-depth look at why cross-platform development with a single codebase is winning.</p>
-                            <button type="button" class="btn-link read-more read-more-btn" data-modal="blog-modal-2">Read
-                                Article →</button>
+
+                    <article class="service-card spotlight-card gs-reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+                            </svg>
                         </div>
+                        <h3>Firebase &amp; Cloud Backends</h3>
+                        <p>Authentication, Cloud Firestore data modeling, strict security rules, push notifications, and
+                            REST API integration.</p>
                     </article>
-                    <article class="blog-card">
-                        <div class="blog-content">
-                            <span class="blog-date">Aug 15, 2025</span>
-                            <h3>Getting Started with Firebase</h3>
-                            <p>A practical guide to setting up Firebase Auth and Firestore for mobile applications.</p>
-                            <button type="button" class="btn-link read-more read-more-btn" data-modal="blog-modal-3">Read
-                                Article →</button>
+
+                    <article class="service-card spotlight-card gs-reveal">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg>
                         </div>
+                        <h3>Modern Web &amp; Landing Pages</h3>
+                        <p>Responsive product sites and portfolios built for speed, smooth scroll choreography, and
+                            strong search indexing.</p>
                     </article>
                 </div>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section id="contact" class="contact section reveal">
+        <section id="contact" class="contact section">
             <div class="container">
-                <h2 class="section-title">Get In Touch</h2>
+                <div class="section-head gs-reveal">
+                    <span class="section-eyebrow">04 / Contact</span>
+                    <h2 class="section-title">Let's build something together.</h2>
+                </div>
 
                 <div class="contact-wrapper">
+                    <!-- Left: Direct Contact Channels -->
+                    <div class="contact-info gs-reveal">
+                        <p class="contact-sub">
+                            Have an Android/Flutter app idea, product landing page, or freelance inquiry? Reach out
+                            directly on Telegram, email, or use the message form.
+                        </p>
 
-                    <!-- Left: Info Panel -->
-                    <div class="contact-info">
-                        <div class="contact-heading">
-                            <p class="contact-tagline">Have a project in mind?</p>
-                            <p class="contact-sub">Let's build something great together. I'm currently available for
-                                freelance &amp; remote work.</p>
-                        </div>
-
-                        <!-- Availability Badge -->
                         <div class="availability-badge">
-                            <span class="avail-dot"></span>
-                            Available for hire
+                            <span class="avail-dot" aria-hidden="true"></span>
+                            <span>Available for freelance &amp; remote work</span>
                         </div>
 
-                        <!-- Contact Cards -->
                         <div class="contact-cards">
-                            <a href="mailto:ashishkhardah@gmail.com" class="contact-card">
+                            <a href="mailto:ashishkhardah@gmail.com" class="contact-card spotlight-card">
                                 <div class="contact-card-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
                                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -510,8 +613,9 @@
                                     <span class="contact-card-value">ashishkhardah@gmail.com</span>
                                 </div>
                             </a>
+
                             <a href="https://t.me/Developer_ashish_007" target="_blank" rel="noopener noreferrer"
-                                class="contact-card">
+                                class="contact-card spotlight-card">
                                 <div class="contact-card-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
                                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -524,8 +628,9 @@
                                     <span class="contact-card-value">@Developer_ashish_007</span>
                                 </div>
                             </a>
+
                             <a href="https://github.com/itx-ashu-5k" target="_blank" rel="noopener noreferrer"
-                                class="contact-card">
+                                class="contact-card spotlight-card">
                                 <div class="contact-card-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                                         <path
@@ -540,32 +645,31 @@
                         </div>
                     </div>
 
-                    <!-- Right: Form Panel -->
-                    <div class="contact-form-panel">
+                    <!-- Right: EmailJS Contact Form -->
+                    <div class="contact-form-panel spotlight-card gs-reveal">
                         <form class="contact-form" id="contact-form" novalidate>
                             <div class="form-row">
                                 <div class="form-field">
-                                    <input type="text" id="user_name" name="user_name" placeholder=" " autocomplete="name"
-                                        required>
                                     <label for="user_name">Your Name</label>
-                                    <span class="form-line"></span>
+                                    <input type="text" id="user_name" name="user_name" placeholder="e.g. Rohan Roy"
+                                        autocomplete="name" required>
                                 </div>
                                 <div class="form-field">
-                                    <input type="email" id="user_email" name="user_email" placeholder=" "
-                                        autocomplete="email" required>
                                     <label for="user_email">Your Email</label>
-                                    <span class="form-line"></span>
+                                    <input type="email" id="user_email" name="user_email"
+                                        placeholder="you@example.com" autocomplete="email" required>
                                 </div>
                             </div>
                             <div class="form-field">
-                                <input type="text" id="subject" name="subject" placeholder=" ">
                                 <label for="subject">Subject</label>
-                                <span class="form-line"></span>
+                                <input type="text" id="subject" name="subject"
+                                    placeholder="Flutter app, website, or collaboration">
                             </div>
                             <div class="form-field">
-                                <textarea id="message" name="message" placeholder=" " rows="5" required></textarea>
                                 <label for="message">Your Message</label>
-                                <span class="form-line"></span>
+                                <textarea id="message" name="message"
+                                    placeholder="Tell me about your project timeline or requirements..." rows="5"
+                                    required></textarea>
                             </div>
                             <button type="submit" class="btn btn-primary contact-submit">
                                 <span class="submit-text">Send Message</span>
@@ -573,81 +677,58 @@
                             </button>
                         </form>
                     </div>
-
                 </div>
             </div>
         </section>
-
     </main>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Ashish Sharma. All rights reserved.</p>
-            <p class="tagline">Build. Design. Innovate.</p>
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <span class="footer-brand">Ashish Sharma</span>
+                <p>&copy; 2026 · Built in Kolkata, India</p>
+            </div>
+            <div class="footer-right">
+                <a href="https://github.com/itx-ashu-5k" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://t.me/Developer_ashish_007" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <button type="button" id="back-to-top" class="back-top-btn">Back to top ↑</button>
+            </div>
         </div>
     </footer>
 
-    <!-- Case Study Modals -->
-    <div id="modal-1" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
-        <div class="modal-content">
-            <button type="button" class="close-modal" aria-label="Close modal">&times;</button>
-            <h2 id="modal-1-title">E-Commerce App Case Study</h2>
-            <p><strong>Problem:</strong> Mobile shoppers often drop off during multi-step checkout flows with slow loading states.</p>
-            <p><strong>Solution:</strong> Built a Flutter storefront backed by Firebase Firestore real-time inventory and streamlined one-click checkout.</p>
-            <p><strong>Result:</strong> Faster checkout completion and a 20% boost in conversion.</p>
+    <!-- Slide-Over Architecture Drawer -->
+    <div id="project-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title"
+        hidden>
+        <div class="drawer-panel">
+            <div class="drawer-header">
+                <span class="drawer-eyebrow" id="drawer-eyebrow">Architecture Overview</span>
+                <button type="button" class="close-drawer" id="close-drawer" aria-label="Close drawer">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                </button>
+            </div>
+            <h2 id="drawer-title">Project Title</h2>
+            <p class="drawer-summary" id="drawer-summary"></p>
+            <div class="drawer-section">
+                <h3>Key Engineering Highlights</h3>
+                <ul class="drawer-list" id="drawer-points"></ul>
+            </div>
+            <div class="drawer-section">
+                <h3>Stack Used</h3>
+                <div class="tech-stack" id="drawer-stack"></div>
+            </div>
+            <div class="drawer-actions" id="drawer-links"></div>
         </div>
     </div>
 
-    <div id="modal-2" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-2-title">
-        <div class="modal-content">
-            <button type="button" class="close-modal" aria-label="Close modal">&times;</button>
-            <h2 id="modal-2-title">Task Manager Case Study</h2>
-            <p><strong>Problem:</strong> Users needed an offline-capable task manager that reliably reminds them of deadlines.</p>
-            <p><strong>Solution:</strong> Implemented local SQLite persistence paired with scheduled local notifications and priority filters.</p>
-            <p><strong>Result:</strong> Daily active retention improved by 15%.</p>
-        </div>
-    </div>
-
-    <div id="modal-3" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-3-title">
-        <div class="modal-content">
-            <button type="button" class="close-modal" aria-label="Close modal">&times;</button>
-            <h2 id="modal-3-title">Portfolio Website Case Study</h2>
-            <p><strong>Problem:</strong> Needed a lightweight, accessible, and SEO-ready web presence to showcase Flutter and web projects.</p>
-            <p><strong>Solution:</strong> Engineered a zero-dependency monochrome site with light/dark persistence, optimized WebP/JPEG assets, and structured JSON-LD metadata.</p>
-            <p><strong>Result:</strong> Fast initial load and direct client contact via EmailJS and Telegram.</p>
-        </div>
-    </div>
-
-    <!-- Article Modals -->
-    <div id="blog-modal-1" class="modal" role="dialog" aria-modal="true" aria-labelledby="blog-1-title">
-        <div class="modal-content">
-            <button type="button" class="close-modal" aria-label="Close modal">&times;</button>
-            <h2 id="blog-1-title">Optimizing Flutter Performance</h2>
-            <p>Keeping Flutter apps responsive on entry-level Android phones starts with minimizing widget rebuilds. Use <code>const</code> constructors wherever widgets are static, and isolate state updates with targeted builders rather than calling <code>setState</code> near the top of the tree.</p>
-            <p>For long feeds, always prefer <code>ListView.builder</code> or <code>SliverList</code>, cache network images cleanly, and profile frame build times with Flutter DevTools before shipping.</p>
-        </div>
-    </div>
-
-    <div id="blog-modal-2" class="modal" role="dialog" aria-modal="true" aria-labelledby="blog-2-title">
-        <div class="modal-content">
-            <button type="button" class="close-modal" aria-label="Close modal">&times;</button>
-            <h2 id="blog-2-title">Why Flutter is the Future</h2>
-            <p>Flutter lets startups and solo developers ship polished Android and iOS apps from one Dart codebase without compromising animation smoothness. Its Impeller rendering engine delivers consistent frame pacing across devices.</p>
-            <p>Combined with rapid Hot Reload iteration and strong Firebase tooling, teams spend less time syncing two separate native codebases and more time refining user experience.</p>
-        </div>
-    </div>
-
-    <div id="blog-modal-3" class="modal" role="dialog" aria-modal="true" aria-labelledby="blog-3-title">
-        <div class="modal-content">
-            <button type="button" class="close-modal" aria-label="Close modal">&times;</button>
-            <h2 id="blog-3-title">Getting Started with Firebase</h2>
-            <p>Pairing Flutter with Firebase gives mobile apps instant authentication, Cloud Firestore real-time sync, and push notifications via FCM without provisioning custom servers on day one.</p>
-            <p>Use the FlutterFire CLI to link your project cleanly, lock down Firestore with strict Security Rules before production, and enable offline persistence so the app stays responsive on spotty mobile data.</p>
-        </div>
-    </div>
-
-    <!-- Scripts -->
+    <!-- Scripts: GSAP + ScrollTrigger + Lenis + App -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="js/main.js" defer></script>
 </body>
 
